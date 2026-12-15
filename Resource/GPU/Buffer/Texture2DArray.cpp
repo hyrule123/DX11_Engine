@@ -138,7 +138,7 @@ namespace engine
             // 원본 아틀라스에서 잘라낼 사각형 영역(Box) 정의
             D3D11_BOX src_box_region;
             src_box_region.left = col * frame_width;
-            src_box_region.right = src_box_region.left + frame_height;
+            src_box_region.right = src_box_region.left + frame_width;
             src_box_region.top = row * frame_height;
             src_box_region.bottom = src_box_region.top + frame_height;
             src_box_region.front = 0;

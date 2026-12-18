@@ -32,6 +32,14 @@ namespace engine
 			State,			// sort_key = RenderKey. 배칭 최대화 (불투명, 알파 테스트)
 			FrontToBack,	// 깊이 오름차순 (early-Z)
 			BackToFront,	// 깊이 내림차순 (반투명, 페인터 순서)
+
+			// 콘텐츠가 정한 순서 (Renderer::SetCustomSortKey). 오름차순으로 그린다.
+			// - 키는 Renderer당 하나(32비트)이며, 깊이 정책의 깊이 자리에 그대로 들어간다.
+			//   하위 비트는 엔진이 renderer_id → submesh 순으로 채운다 (위 정렬 계약).
+			// - 키가 같은 Renderer끼리는 renderer_id 순이다. renderer_id는 등록 슬롯 번호라
+			//   그리기 순서로서 의미가 없으므로, 순서가 중요하면 키를 서로 다르게 줄 것.
+			// - 이 정책의 패스에 참여하는 Renderer는 키를 반드시 설정해야 한다
+			//   (kInvalidCustomSortKey면 Push에서 ASSERT).
 			Custom,
 		};
 

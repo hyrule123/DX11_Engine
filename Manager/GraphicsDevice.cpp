@@ -21,6 +21,10 @@ namespace engine
 
 	GraphicsDevice::~GraphicsDevice()
 	{
+		// 보고 전에 자기 소유 리소스를 먼저 해제 (멤버 소멸은 본문 이후라 그대로 두면 오탐)
+		swap_chain_RT_.reset();
+		swap_chain_.Reset();
+
 #ifndef NDEBUG
 		ComPtr<ID3D11Debug> debug = {};
 		if (SUCCEEDED(device_.As(&debug)))

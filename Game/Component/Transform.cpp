@@ -112,11 +112,42 @@ namespace engine
 		}
 		SetDirty();
 	}
+
+	// 계약: 로컬 값(position/rotation/scale)을 유지한다 → 부모가 바뀌면 월드 값이 바뀜
+	// (Unity의 worldPositionStays = false와 같은 의미)
 	void Transform::SetParent(Transform* new_parent)
 	{
-		if(new_parent == this) { return; }
+		if (new_parent == parent_) { return; }
 
-		if(parent_) {
+		if (new_parent)
+		{
+			// 파괴된 자식: AddChild가 조용히 거절해 parent_만 바뀌는 불일치를 막음 (nullptr 분리는 OnDestroy에서 사용하므로 허용)
+			if (IsDestroyed())
+			{
+				ASSERT_F(false, "파괴된 Transform은 새 부모에 붙일 수 없음");
+				return;
+			}
+
+			// 파괴된 부모: AddChild가 조용히 거절해 parent_만 바뀌는 불일치를 막음
+			if (new_parent->IsDestroyed())
+			{
+				ASSERT_F(false, "파괴된 Transform을 부모로 지정할 수 없음");
+				return;
+			}
+
+			// 순환 검사: 새 부모가 나 자신이거나, 새 부모의 조상 중에 내가 있으면 안 됨
+			for (Transform* ancestor = new_parent; ancestor != nullptr; ancestor = ancestor->parent_)
+			{
+				if (ancestor == this)
+				{
+					ASSERT_F(false, "자기 자신 또는 자손 Transform을 부모로 지정할 수 없음 (순환)");
+					return;
+				}
+			}
+		}
+
+		if (parent_)
+		{
 			parent_->RemoveChild(this);
 		}
 
@@ -124,9 +155,20 @@ namespace engine
 		if (new_parent)
 		{
 			new_parent->AddChild(this);
+		}
+
+		// 부모를 떼어낼 때도 월드 캐시가 무효 (OnDestroy 경로는 제외)
+		if (!IsDestroyed())
+		{
 			SetDirty();
 		}
+
+		if (GameObject* owner = GetOwnerGameObject())
+		{
+			owner->OnParentChanged();
+		}
 	}
+
 	void Transform::RemoveChild(Transform* child)
 	{
 		if (!child) { return; }

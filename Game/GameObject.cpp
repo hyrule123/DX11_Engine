@@ -488,6 +488,21 @@ namespace engine
 		}
 	}
 
+	void GameObject::OnParentChanged()
+	{
+		if (is_destroyed_) { return; }
+
+		bool parent_active_in_hierarchy = true;
+		if (Transform* parent_tr = transform_->GetParent())
+		{
+			if (GameObject* parent = parent_tr->GetOwnerGameObject())
+			{
+				parent_active_in_hierarchy = parent->IsActiveInHierarchy();
+			}
+		}
+		UpdateHierarchyState(parent_active_in_hierarchy);
+	}
+
 	void GameObject::OnDestroy()
 	{
 		for (std::unique_ptr<Component>& com : other_components_)

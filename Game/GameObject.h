@@ -25,7 +25,10 @@ namespace engine
 	class GameObject :
 		public SceneEntity
 	{
-		ENTITY_INFO(GameObject, SceneEntity)
+		ENTITY_INFO(GameObject, SceneEntity);
+
+		friend class Transform;
+
 	public:
 		GameObject();
 		GameObject(const HashedStringView& concrete_class_name);
@@ -92,6 +95,9 @@ namespace engine
 		Component* AddComponent(std::unique_ptr<Component> component);
 
 		void UpdateHierarchyState(bool is_active_in_hierarchy);
+
+		// Transform::SetParent 직후 호출 — 새 부모 기준으로 is_active_in_hierarchy_ 재계산
+		void OnParentChanged();
 
 		Scene* owner_scene_ = {};
 

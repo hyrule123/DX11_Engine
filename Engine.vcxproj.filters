@@ -300,6 +300,9 @@
     <ClInclude Include="Render\RenderPass\RenderPassTypes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Render\RenderPass\UIPass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\pch.cpp">
@@ -512,6 +515,9 @@
     <ClCompile Include="Render\RenderPass\BlitPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Render\RenderPass\UIPass.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Engine.rc">
@@ -538,6 +544,7 @@
     <None Include="HLSL\Camera.hlsli" />
     <None Include="HLSL\ForwardOpaquePass.hlsli" />
     <None Include="HLSL\RenderPass.hlsli" />
+    <None Include="HLSL\UIPass\UIPass.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="HLSL\DebugDraw\DebugDraw_PS.hlsl" />
@@ -546,5 +553,7 @@
     <FxCompile Include="HLSL\Sprite\Sprite_PS.hlsl" />
     <FxCompile Include="HLSL\BlitPass\BlitPass_VS.hlsl" />
     <FxCompile Include="HLSL\BlitPass\BlitPass_PS.hlsl" />
+    <FxCompile Include="HLSL\UIPass\UIPass_PS.hlsl" />
+    <FxCompile Include="HLSL\UIPass\UIPass_VS.hlsl" />
   </ItemGroup>
 </Project>

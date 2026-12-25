@@ -30,7 +30,7 @@ namespace engine
 		enum class ID : uint32_t
 		{
 			// 내장 패스
-			ForwardOpaque = 0, ForwardBlend, Present,
+			ForwardOpaque = 0, ForwardBlend, UI, Present,
 
 			// 커스텀 예약 슬롯 (콘텐츠에서 이름을 붙여 사용)
 			Custom0, Custom1, Custom2, Custom3, Custom4, Custom5, Custom6, Custom7,

@@ -17,6 +17,8 @@
 #include <Engine/Render/RenderPass/RenderPass.h>
 #include <Engine/Render/RenderPass/MeshRenderPass.h>
 #include <Engine/Render/RenderPass/BlitPass.h>
+#include <Engine/Render/RenderPass/UIPass.h>
+
 #include <Engine/Render/Culling.h>
 #include <Engine/Render/RenderPass/DebugDrawPass.h>
 
@@ -38,6 +40,7 @@ namespace engine
 		constexpr render_pass::ID kDefaultRenderPassOrder[] = {
 			render_pass::ID::ForwardOpaque,
 			render_pass::ID::ForwardBlend,
+			render_pass::ID::UI,
 			render_pass::ID::Present
 		};
 		constexpr size_t kDefaultRenderPassOrderCount = sizeof(kDefaultRenderPassOrder) / sizeof(kDefaultRenderPassOrder[0]);
@@ -59,6 +62,7 @@ namespace engine
 			// Default Render Passes
 			RegisterRenderPass(EntityManager::CreateEntity<MeshRenderPass>(render_pass::ID::ForwardOpaque, MeshRenderPass::SortPolicy::State));
 			RegisterRenderPass(EntityManager::CreateEntity<MeshRenderPass>(render_pass::ID::ForwardBlend, MeshRenderPass::SortPolicy::BackToFront));
+			RegisterRenderPass(EntityManager::CreateEntity<UIPass>());
 
 			auto present = EntityManager::CreateEntity<BlitPass>(render_pass::ID::Present);
 			{
@@ -211,6 +215,9 @@ namespace engine
 
 	void RenderManager::FrameEnd()
 	{
+		// 이번 프레임에 UI 패스를 실행하지 않은 씬이라도 목록이 쌓이지 않도록 여기서 비움
+		GetUIPass().Clear();
+
 		render_target_pool_.FrameEnd();
 	}
 
@@ -282,6 +289,15 @@ namespace engine
 		}
 	}
 #endif // ENABLE_DEBUG_DRAW
+
+	UIPass& RenderManager::GetUIPass()
+	{
+		ASSERT_MAIN_THREAD();
+
+		RenderPass* pass = render_passes_[(size_t)render_pass::ID::UI].get();
+		ASSERT(pass != nullptr);
+		return static_cast<UIPass&>(*pass);
+	}
 
 	void RenderManager::ReleaseCustomPasses()
 	{

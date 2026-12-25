@@ -27,6 +27,7 @@ namespace engine
     class Mesh;
     class PipelineState;
     class DebugDrawPass;
+    class UIPass;
 
     struct MeshDrawEntry
     {
@@ -87,6 +88,8 @@ namespace engine
             return render_target_pool_;
         }
 
+        // UI 사각형 제출용. 목록은 FrameEnd에서 비워지므로 매 프레임 다시 제출할 것
+        UIPass& GetUIPass();
         void ReleaseCustomPasses();
 
         // Renderer Registry는 반드시 비어있어야 함

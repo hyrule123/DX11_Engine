@@ -233,6 +233,7 @@
     <ClInclude Include="Render\RendererRegistry.h" />
     <ClInclude Include="Render\RenderPass\MeshRenderPass.h" />
     <ClInclude Include="Resource\GPU\Shader\InputLayout.h" />
+    <ClInclude Include="Render\RenderPass\UIPass.h" />
     <ClInclude Include="Util\EnumFlags.h" />
     <ClInclude Include="Render\Culling.h" />
     <ClInclude Include="Render\RenderTypes.h" />
@@ -330,6 +331,7 @@
     <ClCompile Include="Render\RenderPass\MeshRenderPass.cpp" />
     <ClCompile Include="Resource\GPU\Shader\InputLayout.cpp" />
     <ClCompile Include="Render\Culling.cpp" />
+    <ClCompile Include="Render\RenderPass\UIPass.cpp" />
     <ClCompile Include="Util\GPUBufferBindingTable.cpp" />
     <ClCompile Include="Resource\GPU\Shader\ComputePass.cpp" />
     <ClCompile Include="Resource\GPU\Shader\ComputeShader.cpp" />
@@ -410,6 +412,7 @@
     <None Include="HLSL\BlitPass\BlitPass.hlsli" />
     <None Include="HLSL\RenderPass.hlsli" />
     <None Include="HLSL\Sprite\Sprite.hlsli" />
+    <None Include="HLSL\UIPass\UIPass.hlsli" />
     <None Include="ThirdParty\DirectXTK\SimpleMath.inl" />
   </ItemGroup>
   <ItemGroup>
@@ -447,6 +450,18 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="HLSL\UIPass\UIPass_PS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="HLSL\UIPass\UIPass_VS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
     </FxCompile>
   </ItemGroup>

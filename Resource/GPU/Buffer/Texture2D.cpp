@@ -135,40 +135,45 @@ namespace engine
 		ComPtr<ID3D11Texture2D> tex = CreateTexture2DImpl(desc, initial_data);
 		ComPtr<ID3D11ShaderResourceView> srv = nullptr;
 		ComPtr<ID3D11UnorderedAccessView> uav = nullptr;
-		if (tex)
+
+		if (tex == nullptr) 
 		{
-			// 기본 SRV 생성
-			if(desc->BindFlags & D3D11_BIND_SHADER_RESOURCE)
-			{
-				srv = CreateSRVImpl(tex.Get(), nullptr);
-				if (srv == nullptr)
-				{
-					ERR_MSG("CreateTexture2D: Failed to create default SRV");
-					return false;
-				}
-			}
-			// 기본 UAV 생성
-			if (desc->BindFlags & D3D11_BIND_UNORDERED_ACCESS)
-			{
-				D3D11_UNORDERED_ACCESS_VIEW_DESC uav_desc = {};
-				uav_desc.Format = desc->Format;
-				uav_desc.ViewDimension = D3D11_UAV_DIMENSION_TEXTURE2D;
-				uav_desc.Texture2D.MipSlice = 0;
-				uav = CreateUAVImpl(tex.Get(), &uav_desc);
-
-				if (uav == nullptr)
-				{
-					ERR_MSG("CreateTexture2D: Failed to create default UAV");
-					return false;
-				}
-			}
-
-			tex2D_buffer_ = std::move(tex);
-			SRV_ = std::move(srv);
-			UAV_ = std::move(uav);
-			width_ = desc->Width;
-			height_ = desc->Height;
+			// 에러 메시지는 Impl에서 
+			return false; 
 		}
+
+		// 기본 SRV 생성
+		if (desc->BindFlags & D3D11_BIND_SHADER_RESOURCE)
+		{
+			srv = CreateSRVImpl(tex.Get(), nullptr);
+			if (srv == nullptr)
+			{
+				ERR_MSG("CreateTexture2D: Failed to create default SRV");
+				return false;
+			}
+		}
+		// 기본 UAV 생성
+		if (desc->BindFlags & D3D11_BIND_UNORDERED_ACCESS)
+		{
+			D3D11_UNORDERED_ACCESS_VIEW_DESC uav_desc = {};
+			uav_desc.Format = desc->Format;
+			uav_desc.ViewDimension = D3D11_UAV_DIMENSION_TEXTURE2D;
+			uav_desc.Texture2D.MipSlice = 0;
+			uav = CreateUAVImpl(tex.Get(), &uav_desc);
+
+			if (uav == nullptr)
+			{
+				ERR_MSG("CreateTexture2D: Failed to create default UAV");
+				return false;
+			}
+		}
+
+		tex2D_buffer_ = std::move(tex);
+		SRV_ = std::move(srv);
+		UAV_ = std::move(uav);
+		width_ = desc->Width;
+		height_ = desc->Height;
+
 		return true;
 	}
 	ComPtr<ID3D11Texture2D> Texture2D::CreateTexture2DImpl(D3D11_TEXTURE2D_DESC* desc, const D3D11_SUBRESOURCE_DATA* initial_data)
